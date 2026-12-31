@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d19">
+<meta name="description" content="Free Gaming Store - Gaming products and WhatsApp orders">
+
+<title>Free Gaming Store</title>
+<style>
+:root{--bg:#080d19;--panel:#111a2c;--panel2:#17233a;--line:#263752;--mint:#20e0ad;--blue:#6a8cff;--text:#f5f7ff;--muted:#9eabc3;--gold:#ffc857}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#20345a 0,#0b1222 42%,var(--bg) 76%);font-family:system-ui,"Noto Sans Bengali",sans-serif;color:var(--text);min-height:100vh}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:5;background:#080d19eF;border-bottom:1px solid #24334d;backdrop-filter:blur(16px);padding:12px 16px}
+.topinner{max-width:1040px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--mint),#3977ff);display:grid;place-items:center;color:#07111e;font-size:22px;font-weight:1000;box-shadow:0 5px 25px #20e0ad38}
+.brandname{font-weight:950;letter-spacing:.5px;font-size:14px;white-space:nowrap}.brandname span{color:var(--mint)}.tagline{font-size:10px;color:var(--muted);letter-spacing:1.6px}
+.admin{background:#17243b;border:1px solid #405477;color:#e9f0ff;border-radius:12px;padding:10px 13px;font-weight:800;font-size:12px}
+main{max-width:1040px;margin:auto;padding:20px 15px 100px}
+.hero{position:relative;overflow:hidden;border:1px solid #29415e;border-radius:25px;padding:27px 22px;background:linear-gradient(115deg,#152b42,#14203b 58%,#20234b);box-shadow:0 18px 55px #0005}
+.hero:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-65px;top:-75px;background:#20e0ad1c;filter:blur(2px)}
+.eyebrow{color:var(--mint);font-size:11px;font-weight:900;letter-spacing:2px}.hero h1{font-size:clamp(27px,6vw,46px);line-height:1.12;margin:12px 0 9px;font-weight:950}.hero h1 span{color:var(--mint)}.hero p{color:#b9c8df;max-width:520px;font-size:13px;line-height:1.7;margin:0}
+.herofoot{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}.pill{border:1px solid #3b5572;background:#ffffff0a;border-radius:30px;padding:8px 12px;font-size:11px;color:#dce8f8}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;margin:27px 2px 14px;gap:12px}.sectionhead h2{font-size:19px;margin:0}.sectionhead p{font-size:11px;color:var(--muted);margin:4px 0 0}
+.count{font-size:11px;color:var(--mint);background:#20e0ad13;border:1px solid #20e0ad3a;border-radius:30px;padding:7px 10px}
+#products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.product{background:linear-gradient(160deg,#17243a,#101827);border:1px solid #283b58;border-radius:18px;overflow:hidden;box-shadow:0 10px 24px #0002;min-width:0}
+.photo{height:auto;aspect-ratio:3/4;background:linear-gradient(135deg,#1c3450,#1c2440);display:grid;place-items:center;overflow:hidden;position:relative}.photo img{width:100%;height:100%;object-fit:contain}.photo .placeholder{font-size:36px;opacity:.8}.productbody{padding:12px}.product h3{font-size:14px;margin:0 0 6px;overflow-wrap:anywhere}.desc{font-size:11px;color:#aebbd0;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;min-height:34px}.price{font-size:15px;font-weight:900;color:var(--gold);margin:10px 0}.buy{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:10px 8px;border:0;border-radius:11px;background:linear-gradient(100deg,#1bd58c,#38e7b4);color:#052719;font-size:12px;font-weight:950;text-decoration:none}
+.empty{grid-column:1/-1;text-align:center;border:1px dashed #3a4b68;border-radius:18px;padding:34px 15px;color:var(--muted);background:#101a2a}.empty b{display:block;color:#e9f1ff;margin:8px}
+.panel{display:none;background:#111b2d;border:1px solid #344a6a;border-radius:18px;padding:16px;margin:18px 0}.panel h3{margin:0 0 12px}.field{margin:11px 0}.field label{display:block;font-size:12px;color:#cbd7ea;margin-bottom:6px}.field input,.field textarea{width:100%;border:1px solid #344968;border-radius:11px;background:#091221;color:white;padding:12px;outline:none}.field textarea{min-height:75px;resize:vertical}.panelbuttons{display:flex;gap:8px;flex-wrap:wrap}.primary,.secondary{border:0;border-radius:11px;padding:11px 14px;font-weight:850}.primary{background:var(--mint);color:#06251c}.secondary{background:#263650;color:white}.hint{color:#91a0b8;font-size:10px;line-height:1.6;margin-top:12px}
+.manage{margin-top:15px;border-top:1px solid #2b3c56;padding-top:10px}.manageitem{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #25334a;font-size:12px}.del{background:#512b3a;color:#ffdce5;border:0;border-radius:8px;padding:7px 9px;font-size:11px}
+.bottomnav{position:fixed;z-index:4;bottom:0;left:0;right:0;padding:9px 16px calc(9px + env(safe-area-inset-bottom));background:#080d19ed;border-top:1px solid #263650;backdrop-filter:blur(14px)}.navinner{max-width:500px;margin:auto;display:flex;justify-content:space-around}.navitem{color:#a6b5cb;text-decoration:none;font-size:10px;text-align:center;display:grid;gap:3px;justify-items:center}.navitem strong{font-size:18px;color:var(--mint)}
+footer{text-align:center;color:#64748b;font-size:10px;padding:25px 10px}
+@media(min-width:650px){main{padding-top:28px}.hero{padding:42px}.photo{height:auto;aspect-ratio:3/4}#products{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.productbody{padding:15px}}
+@media(min-width:900px){#products{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topinner">
+ <div class="brand"><div class="logo">FG</div><div><div class="brandname">FREE <span>GAMING</span> STORE</div><div class="tagline">LEVEL UP YOUR GAME</div></div></div>
+ <button class="admin" id="adminBtn">⚙ ADMIN</button>
+</div></header>
+<main>
+ <section class="hero">
+  <div class="eyebrow">WELCOME TO THE STORE</div>
+  <h1>YOUR GAME.<br><span>YOUR STYLE.</span></h1>
+  <p>গেমিং পণ্য দেখো, পছন্দের পণ্য বেছে নাও এবং WhatsApp-এ অর্ডার সম্পর্কে কথা বলো।</p>
+  <div class="herofoot"><span class="pill">✦ Gaming Collection</span><span class="pill">◉ Direct WhatsApp</span></div>
+ </section>
+ <section class="panel" id="adminPanel">
+  <h3>⚙ Admin Studio</h3>
+  <div class="field"><label for="pname">ছবির নিচে টাইটেল</label><input id="pname" placeholder="যেমন: FREE FIRE PANEL"></div>
+  <div class="field"><label for="pprice">দাম (ঐচ্ছিক)</label><input id="pprice" type="number" min="0" placeholder="যেমন: 250"></div>
+  
+  
+  <div class="field"><label for="pimage">একটি পূর্ণ ছবি আপলোড করো (সর্বোচ্চ ২৫টি ছবি)</label><input id="pimage" type="file" accept="image/*"></div>
+  <div class="panelbuttons"><button class="primary" id="save">＋ পণ্য প্রকাশ করো</button><button class="secondary" id="logout">লগআউট</button></div>
+  <div class="manage" id="manage"></div>
+  <div class="hint">ডেমো অ্যাডমিন পাসওয়ার্ড 22। এটি নিরাপদ সার্ভার-ভিত্তিক লগইন নয়। ডেমো পণ্য এই ডিভাইসের ব্রাউজারে থাকে।</div>
+ </section>
+ <div class="sectionhead"><div><h2>Featured Products</h2><p>আমাদের গেমিং কালেকশন</p></div><span class="count" id="count">0 ITEMS</span></div>
+ <section id="products"></section>
+ <footer>FREE GAMING STORE · MADE FOR GAMERS</footer>
+</main>
+<nav class="bottomnav"><div class="navinner">
+ <a class="navitem" href="#"><strong>⌂</strong>হোম</a>
+ <a class="navitem" href="#products"><strong>▦</strong>পণ্য</a>
+ <a class="navitem" href="#adminPanel" id="navAdmin"><strong>⚙</strong>অ্যাডমিন</a>
+</div></nav>
+<script>
+const PHONE='8801834471489',KEY='fgs_app_products_v2',DB_NAME='fgs_store_db',DB_STORE='products';
+const MAX_ITEMS=25;
+let items=[];
+const el=id=>document.getElementById(id),admin=()=>sessionStorage.getItem('fgs_admin')==='1';
+function openStoreDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(DB_STORE);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function loadAll(){try{const db=await openStoreDB();const data=await new Promise((resolve,reject)=>{const req=db.transaction(DB_STORE,'readonly').objectStore(DB_STORE).get('items');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});db.close();if(Array.isArray(data)){items=data;return} }catch(e){}
+ try{items=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){items=[]}
+ // Move existing products into IndexedDB to free localStorage's small quota for images.
+ try{const db=await openStoreDB();await new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).put(items,'items');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db.close();localStorage.removeItem(KEY)}catch(e){}
+}
+async function saveAll(){try{const db=await openStoreDB();await new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).put(items,'items');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db.close();render()}catch(e){try{localStorage.setItem(KEY,JSON.stringify(items));render()}catch(err){alert('ব্রাউজারের স্টোরেজ সীমা পূর্ণ। কিছু ছবি মুছে ফেলো বা ছোট ছবি ব্যবহার করো।')}}}
+function render(){
+ const root=el('products');root.innerHTML='';el('count').textContent=items.length+' ITEMS';
+ if(!items.length){root.innerHTML='<div class="empty"><div style="font-size:30px">🎮</div><b>এখনো কোনো পণ্য নেই</b>অ্যাডমিন প্যানেল থেকে প্রথম পণ্য যোগ করো।</div>'}
+ items.forEach((p,i)=>{
+  const card=document.createElement('article');card.className='product';
+  const photo=document.createElement('div');photo.className='photo';
+  if(p.image){const img=document.createElement('img');img.src=p.image;img.alt=p.name;photo.append(img)}else photo.innerHTML='<div class="placeholder">🎮</div>';
+  const body=document.createElement('div');body.className='productbody';
+  const title=document.createElement('h3');title.textContent=p.name;
+  body.append(title);
+  if(p.price){const price=document.createElement('div');price.className='price';price.textContent='৳ '+p.price;body.append(price)}
+  const link=document.createElement('a');link.className='buy';link.textContent='☏  WhatsApp-এ যোগাযোগ';link.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent('আমি "'+p.name+'" সম্পর্কে জানতে চাই।');link.target='_blank';link.rel='noopener';body.append(link);
+  card.append(photo,body);root.append(card);
+ });
+ renderManage();
+}
+function renderManage(){const m=el('manage');m.innerHTML='';if(!admin())return;const heading=document.createElement('b');heading.textContent='পণ্য ম্যানেজ করুন';m.append(heading);items.forEach((p,i)=>{const row=document.createElement('div');row.className='manageitem';const name=document.createElement('span');name.textContent=p.name;const del=document.createElement('button');del.className='del';del.textContent='মুছুন';del.onclick=()=>{if(confirm('এই পণ্যটি মুছবে?')){items.splice(i,1);saveAll()}};row.append(name,del);m.append(row)})}
+el('adminBtn').onclick=()=>{if(!admin()){const pass=prompt('অ্যাডমিন পাসওয়ার্ড লিখো');if(pass!=='22'){if(pass!==null)alert('পাসওয়ার্ড সঠিক নয়');return}sessionStorage.setItem('fgs_admin','1')}el('adminPanel').style.display='block';renderManage();el('adminPanel').scrollIntoView({behavior:'smooth',block:'start'})};
+el('navAdmin').onclick=e=>{e.preventDefault();el('adminBtn').click()};
+el('logout').onclick=()=>{sessionStorage.removeItem('fgs_admin');el('adminPanel').style.display='none'};
+el('save').onclick=()=>{
+ const name=el('pname').value.trim(),price=el('pprice').value.trim(),file=el('pimage').files[0];
+ if(!name||!file){alert('টাইটেল লিখো এবং একটি ছবি আপলোড করো।');return}
+ if(items.length>=MAX_ITEMS){alert('সর্বোচ্চ ২৫টি ছবি যোগ করা যাবে।');return}
+ const add=image=>{items.unshift({name,price,image:image||''});saveAll().then(()=>{el('pname').value='';el('pprice').value='';el('pimage').value='';alert('ছবি, টাইটেল ও দাম প্রকাশ হয়েছে।')})};
+ if(file){const reader=new FileReader();reader.onload=()=>add(reader.result);reader.readAsDataURL(file)}else add('');
+};
+
+loadAll().then(render);
+</script>
+</body></html>
